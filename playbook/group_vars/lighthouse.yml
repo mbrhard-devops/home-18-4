@@ -1,0 +1,4 @@
+---
+# ighthouse-role/defaults/main.yml правильные дефолты,
+# отличия:
+lighthouse_location_dir: /var/www/lighthouse

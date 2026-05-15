@@ -1,0 +1,29 @@
+---
+all:
+  vars:
+    ansible_user: vagrant
+    ansible_ssh_private_key_file: ~/.ssh/id_ed25519
+    ansible_ssh_common_args: '-o StrictHostKeyChecking=no'
+    
+    nginx_user_name: www-data
+    lighthouse_location_dir: /usr/share/nginx/html/lighthouse
+    lighthouse_vcs: https://github.com/VKCOM/lighthouse.git
+    
+    clickhouse_version: "24.8.3.47"
+    clickhouse_database_name: logs
+    
+    vector_url: https://packages.timber.io/vector/0.35.1/vector_0.35.1_amd64.deb
+
+  children:
+    clickhouse:
+      hosts:
+        clickhouse-01:
+          ansible_host: "192.168.56.22"
+    vector:
+      hosts:
+        vector-01:
+          ansible_host: "192.168.56.21"
+    lighthouse:
+      hosts:
+        lighthouse-01:
+          ansible_host: "192.168.56.20"

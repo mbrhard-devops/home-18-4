@@ -1,0 +1,8 @@
+# playbook/group_vars/vector.yml
+---
+# Это переопределит значения из vector-role/defaults/main.yml
+vector_version: "0.31.0"
+vector_config:
+  sinks:
+    to_clickhouse:
+      endpoint: "http://158.160.116.36:8123"

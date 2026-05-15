@@ -1,0 +1,31 @@
+---
+# site.yml
+
+# === LIGHTHOUSE + NGINX ===
+- name: Deploy Lighthouse with Nginx
+  hosts: lighthouse
+  become: true
+  roles:
+    - lighthouse-role
+
+# === CLICKHOUSE ===
+- name: Deploy ClickHouse
+  hosts: clickhouse
+  become: true
+  roles:
+    - clickhouse
+  post_tasks:
+    - name: Ensure 'logs' database exists
+      ansible.builtin.command: clickhouse-client -q "CREATE DATABASE IF NOT EXISTS logs"
+      changed_when: false
+
+    - name: Ensure 'dummy_logs' table exists
+      ansible.builtin.command: clickhouse-client -q "CREATE TABLE IF NOT EXISTS logs.dummy_logs (message String, timestamp DateTime) ENGINE = MergeTree() ORDER BY timestamp"
+      changed_when: false
+
+# === VECTOR ===
+- name: Deploy Vector
+  hosts: vector
+  become: true
+  roles:
+    - vector-role

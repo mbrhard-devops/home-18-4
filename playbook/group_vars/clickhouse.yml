@@ -1,0 +1,27 @@
+---
+# Переменные для внешней роли AlexeySetevoi/ansible-clickhouse
+clickhouse_version: "23.8.4.69"
+
+# Формат списка БД (роль ожидает именно такую структуру)
+clickhouse_databases:
+  - name: logs
+    state: present
+
+# Формат списка таблиц
+clickhouse_tables:
+  - name: dummy_logs
+    database: logs
+    engine: "MergeTree()"
+    order_by: "timestamp"
+    columns:
+      - name: message
+        type: String
+      - name: timestamp
+        type: DateTime
+    state: present
+
+# Пакеты
+clickhouse_packages:
+  - clickhouse-client
+  - clickhouse-server
+  - clickhouse-common-static
